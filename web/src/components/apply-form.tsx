@@ -1,8 +1,8 @@
 "use client";
 
-import { useActionState, useRef, useState } from "react";
+import { useActionState } from "react";
 import { submitApplication, type ApplyState } from "@/app/actions/apply";
-import { CheckCircle2, AlertCircle, Loader2, Upload, X } from "lucide-react";
+import { CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
 const initialState: ApplyState = { status: "idle" };
 
@@ -12,26 +12,6 @@ const labelCls = "block text-xs font-medium text-[var(--color-text)] mb-1.5";
 
 export function ApplyForm() {
   const [state, action, pending] = useActionState(submitApplication, initialState);
-  const [passport, setPassport] = useState<File | null>(null);
-  const [passportError, setPassportError] = useState("");
-  const fileRef = useRef<HTMLInputElement>(null);
-
-  function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (file.size > 10 * 1024 * 1024) {
-      setPassportError("File exceeds 10 MB. Please choose a smaller image.");
-      setPassport(null);
-      return;
-    }
-    if (!file.type.startsWith("image/")) {
-      setPassportError("Only image files (JPG, PNG, WEBP) are accepted.");
-      setPassport(null);
-      return;
-    }
-    setPassportError("");
-    setPassport(file);
-  }
 
   if (state.status === "success") {
     return (
@@ -114,57 +94,6 @@ export function ApplyForm() {
           <option value="AI Automation">AI Automation (4 weeks)</option>
           <option value="Data Analysis">Data Analysis (6 weeks)</option>
         </select>
-      </div>
-
-      {/* Passport upload */}
-      <div>
-        <label className={labelCls}>
-          Passport Photograph{" "}
-          <span className="text-[var(--color-text-muted)] font-normal">(JPG/PNG · max 10 MB)</span>
-        </label>
-        <input
-          ref={fileRef}
-          name="passport"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          onChange={handleFile}
-          className="hidden"
-        />
-
-        {!passport ? (
-          <button
-            type="button"
-            onClick={() => fileRef.current?.click()}
-            className="w-full rounded-xl border-2 border-dashed border-[var(--color-border)] bg-white px-4 py-7 flex flex-col items-center gap-2 hover:border-[var(--color-akwa-orange)] transition-colors group"
-          >
-            <div className="w-12 h-12 rounded-full bg-[var(--color-akwa-orange-light)] flex items-center justify-center group-hover:bg-[var(--color-akwa-orange)] transition-colors">
-              <Upload size={20} className="text-[var(--color-akwa-orange)] group-hover:text-white transition-colors" />
-            </div>
-            <span className="text-sm font-medium text-[var(--color-text)]">Click to upload passport photo</span>
-            <span className="text-xs text-[var(--color-text-muted)]">Clear face · white or light background · max 10 MB</span>
-          </button>
-        ) : (
-          <div className="flex items-center gap-3 p-4 rounded-xl border border-[var(--color-akwa-green)] bg-[var(--color-akwa-green-light)]">
-            <CheckCircle2 size={18} className="text-[var(--color-akwa-green)] shrink-0" />
-            <span className="text-sm text-[var(--color-text)] flex-1 truncate">{passport.name}</span>
-            <span className="text-xs text-[var(--color-text-muted)]">
-              {(passport.size / 1024 / 1024).toFixed(1)} MB
-            </span>
-            <button
-              type="button"
-              onClick={() => { setPassport(null); if (fileRef.current) fileRef.current.value = ""; }}
-              className="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
-            >
-              <X size={16} />
-            </button>
-          </div>
-        )}
-
-        {passportError && (
-          <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
-            <AlertCircle size={12} /> {passportError}
-          </p>
-        )}
       </div>
 
       <div>

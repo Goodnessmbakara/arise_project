@@ -24,7 +24,6 @@ export async function submitApplication(
   const origin     = formData.get("origin")?.toString().trim() ?? "";
   const track      = formData.get("track")?.toString().trim() ?? "";
   const motivation = formData.get("motivation")?.toString().trim() ?? "";
-  const passport   = formData.get("passport") as File | null;
 
   if (!firstName || !lastName || !email || !phone || !track || !motivation) {
     return { status: "error", message: "Please fill in all required fields." };
@@ -57,18 +56,7 @@ export async function submitApplication(
     return { status: "error", message: "Could not submit to Google Forms. Please try again." };
   }
 
-  // 2. Email notification with passport attachment
-  const attachments: { filename: string; content: string; contentType: string }[] = [];
-
-  if (passport && passport.size > 0) {
-    const buffer = Buffer.from(await passport.arrayBuffer());
-    attachments.push({
-      filename: `passport_${firstName}_${lastName}.${passport.name.split(".").pop()}`,
-      content: buffer.toString("base64"),
-      contentType: passport.type || "image/jpeg",
-    });
-  }
-
+  // 2. Email notification
   await resend.emails.send({
     from: "ARISE ICT Hub <onboarding@resend.dev>",
     to: "amicablembakara50@gmail.com",
@@ -91,14 +79,12 @@ export async function submitApplication(
           <hr style="border:none;border-top:1px solid #e4e4e7;margin:20px 0;" />
           <p style="font-size:12px;color:#5a5a72;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Motivation</p>
           <p style="font-size:14px;color:#1a1a2e;line-height:1.6;white-space:pre-wrap;">${motivation}</p>
-          ${attachments.length ? `<p style="font-size:12px;color:#219951;margin-top:20px;">📎 Passport photograph attached.</p>` : `<p style="font-size:12px;color:#5a5a72;margin-top:20px;">No passport photograph uploaded.</p>`}
         </div>
         <p style="text-align:center;font-size:11px;color:#5a5a72;margin-top:16px;">
           ARISE ICT Hub · No. 8 Etuk Street, off Aka Road, Uyo, Akwa-Ibom State
         </p>
       </div>
     `,
-    attachments,
   });
 
   return { status: "success" };

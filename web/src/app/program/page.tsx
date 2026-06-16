@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, Clock, Code, Monitor, Cpu, BrainCircuit, BarChart2 } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 export const metadata = {
   title: "Program — ARISE ICT Hub",
@@ -7,12 +7,11 @@ export const metadata = {
 
 const tracks = [
   {
-    icon: Monitor,
+    num: "01",
     name: "Web Fundamentals",
     duration: "4 weeks",
     level: "Beginner",
-    color: "var(--color-ocean)",
-    colorLight: "var(--color-ocean-light)",
+    color: "#0d6ebd",
     description:
       "HTML, CSS, and responsive design. You leave with a live website you built from scratch.",
     topics: [
@@ -23,12 +22,11 @@ const tracks = [
     ],
   },
   {
-    icon: Code,
+    num: "02",
     name: "Full-Stack Development",
     duration: "8 weeks",
     level: "Intermediate",
-    color: "var(--color-akwa-orange)",
-    colorLight: "var(--color-akwa-orange-light)",
+    color: "#f68c36",
     description:
       "JavaScript, Node.js, databases, and deployment. Real projects, real stack, real portfolio.",
     topics: [
@@ -41,29 +39,27 @@ const tracks = [
     ],
   },
   {
-    icon: BrainCircuit,
+    num: "03",
     name: "AI Automation",
     duration: "4 weeks",
     level: "Intermediate",
-    color: "var(--color-akwa-brown)",
-    colorLight: "#f5e9e9",
+    color: "#782121",
     description:
       "Build automations, integrate AI APIs, and deploy intelligent workflows — no PhD required.",
     topics: [
       "Prompt engineering and LLM basics",
-      "Working with AI APIs (OpenAI, Claude, Gemini)",
+      "Working with AI APIs — OpenAI, Claude, Gemini",
       "Building AI-powered workflows and bots",
       "No-code / low-code automation tools",
       "Ethics of AI and responsible deployment",
     ],
   },
   {
-    icon: BarChart2,
+    num: "04",
     name: "Data Analysis",
     duration: "6 weeks",
     level: "Intermediate",
     color: "#6d3fc0",
-    colorLight: "#f0ebfa",
     description:
       "Python, pandas, and data visualisation — turn raw numbers into decisions that matter.",
     topics: [
@@ -71,22 +67,21 @@ const tracks = [
       "Data cleaning and wrangling",
       "Visualisation with Matplotlib & Seaborn",
       "Statistical thinking and interpretation",
-      "Machine learning fundamentals (scikit-learn)",
+      "Machine learning fundamentals — scikit-learn",
       "Real-world data project and presentation",
     ],
   },
   {
-    icon: Cpu,
+    num: "05",
     name: "Digital Skills Essentials",
     duration: "2 weeks",
     level: "All levels",
-    color: "var(--color-akwa-green)",
-    colorLight: "var(--color-akwa-green-light)",
+    color: "#219951",
     description:
       "Productivity tools, internet safety, and basic tech literacy. The foundation everything else sits on.",
     topics: [
       "Internet safety and digital hygiene",
-      "Productivity tools (Google Workspace, Notion)",
+      "Productivity tools — Google Workspace, Notion",
       "Introduction to AI tools",
       "Remote work fundamentals",
     ],
@@ -108,7 +103,7 @@ const faqs = [
   },
   {
     q: "Where are classes held?",
-    a: "At the Non-Indigene Secretariat, Ewet Housing Estate, Uyo. We are expanding to more LGAs across all 31 in Akwa-Ibom State.",
+    a: "At ARISE Plaza, No. 8 Etuk Street, off Aka Road, Uyo. We are expanding to more LGAs across all 31 in Akwa-Ibom State.",
   },
   {
     q: "What do I get at the end?",
@@ -119,101 +114,116 @@ const faqs = [
 export default function Program() {
   return (
     <>
-      {/* Header */}
-      <section className="bg-[var(--color-text)] text-white py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">
-            The Program
-          </p>
-          <h1 className="font-[family-name:var(--font-display)] font-extrabold text-4xl md:text-5xl mb-6 max-w-2xl">
-            12 weeks. Real projects.
-            <br />
-            <span className="text-[var(--color-akwa-orange)]">Full-stack skills you can deploy.</span>
-          </h1>
-          <p className="text-white/60 max-w-xl leading-relaxed">
-            Three tracks designed to take you from zero to portfolio. Choose the
-            path that matches where you are — or start from the beginning.
-          </p>
+      {/* Header — editorial two-column */}
+      <section className="border-b border-[var(--color-border)] py-14 md:py-20 px-6">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[var(--color-text-muted)] mb-5">
+              The Program
+            </p>
+            <h1 className="font-[family-name:var(--font-display)] font-extrabold text-4xl md:text-5xl lg:text-6xl text-[var(--color-text)] leading-[1.05]">
+              Five tracks.<br />
+              One direction.
+            </h1>
+          </div>
+          <div className="space-y-0 divide-y divide-[var(--color-border)]">
+            {tracks.map(({ num, name, duration, color }) => (
+              <div key={num} className="flex items-center justify-between py-3">
+                <div className="flex items-center gap-4">
+                  <span className="text-xs font-mono text-[var(--color-text-muted)]">{num}</span>
+                  <span className="text-sm font-medium text-[var(--color-text)]">{name}</span>
+                </div>
+                <span
+                  className="text-xs font-semibold px-2.5 py-1 rounded-md"
+                  style={{ color, backgroundColor: `${color}18` }}
+                >
+                  {duration}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Tracks */}
-      <section className="max-w-6xl mx-auto px-6 py-20">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {tracks.map(({ icon: Icon, name, duration, level, color, colorLight, description, topics }) => (
+      {/* Track cards — split panel design */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20 space-y-5">
+        {tracks.map(({ num, name, duration, level, color, description, topics }) => (
+          <div
+            key={num}
+            className="rounded-2xl overflow-hidden border border-[var(--color-border)] grid md:grid-cols-[2fr_3fr]"
+          >
+            {/* Left — colored panel */}
             <div
-              key={name}
-              className="rounded-2xl border border-[var(--color-border)] bg-white overflow-hidden flex flex-col"
+              className="relative flex flex-col justify-between p-7 md:p-10 overflow-hidden"
+              style={{ backgroundColor: color }}
             >
-              <div
-                className="h-2"
-                style={{ backgroundColor: color }}
-              />
-              <div className="p-8 flex-1 flex flex-col">
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
-                  style={{ backgroundColor: colorLight }}
-                >
-                  <Icon size={22} style={{ color }} />
-                </div>
+              {/* Ghost number */}
+              <span
+                className="absolute -bottom-4 -right-3 font-[family-name:var(--font-display)] font-extrabold text-[8rem] leading-none select-none pointer-events-none"
+                style={{ color: "rgba(255,255,255,0.1)" }}
+              >
+                {num}
+              </span>
 
-                <div className="flex items-center gap-3 mb-2">
-                  <h3 className="font-[family-name:var(--font-display)] font-bold text-lg text-[var(--color-text)]">
-                    {name}
-                  </h3>
-                </div>
-
-                <div className="flex items-center gap-4 mb-4 text-xs text-[var(--color-text-muted)]">
-                  <span className="flex items-center gap-1">
-                    <Clock size={12} /> {duration}
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full text-xs font-medium"
-                    style={{ backgroundColor: colorLight, color }}
-                  >
-                    {level}
-                  </span>
-                </div>
-
-                <p className="text-sm text-[var(--color-text-muted)] leading-relaxed mb-6">
-                  {description}
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white/50 mb-4">
+                  Track {num}
                 </p>
+                <h2 className="font-[family-name:var(--font-display)] font-extrabold text-2xl md:text-3xl text-white leading-tight mb-3">
+                  {name}
+                </h2>
+                <p className="text-sm text-white/75 leading-relaxed">{description}</p>
+              </div>
 
-                <ul className="mt-auto space-y-2">
-                  {topics.map((t) => (
-                    <li key={t} className="flex items-start gap-2 text-xs text-[var(--color-text-muted)]">
-                      <span className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: color }} />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
+              <div className="flex items-center gap-3 mt-6 flex-wrap">
+                <span className="text-xs font-semibold text-white bg-white/15 px-3 py-1.5 rounded-lg">
+                  {duration}
+                </span>
+                <span className="text-xs text-white/60">{level}</span>
               </div>
             </div>
-          ))}
-        </div>
+
+            {/* Right — topics panel */}
+            <div className="bg-white p-7 md:p-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-text-muted)] mb-5">
+                What you&apos;ll cover
+              </p>
+              <ul className="space-y-3">
+                {topics.map((topic) => (
+                  <li key={topic} className="flex items-start gap-3 text-sm text-[var(--color-text)]">
+                    <span
+                      className="w-5 h-5 rounded flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold"
+                      style={{ backgroundColor: `${color}15`, color }}
+                    >
+                      ✓
+                    </span>
+                    {topic}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
       </section>
 
-      {/* What you'll build */}
-      <section className="bg-[var(--color-akwa-orange-light)] py-20 px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <h2 className="font-[family-name:var(--font-display)] font-bold text-3xl text-[var(--color-text)] mb-4">
-            What you&apos;ll walk away with
-          </h2>
-          <p className="text-[var(--color-text-muted)] mb-12 max-w-lg mx-auto">
-            Not just knowledge — evidence. By the end of the program, you have
-            things to show.
+      {/* Outcomes row */}
+      <section className="bg-[var(--color-text)] py-14 md:py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-white/30 mb-10">
+            What you walk away with
           </p>
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 rounded-2xl overflow-hidden">
             {[
               { num: "3+", label: "Portfolio projects" },
               { num: "1", label: "Deployed capstone app" },
               { num: "1", label: "Certificate of completion" },
               { num: "∞", label: "Community for life" },
             ].map(({ num, label }) => (
-              <div key={label} className="bg-white rounded-2xl px-6 py-8 border border-[var(--color-border)]">
+              <div key={label} className="bg-[var(--color-text)] px-6 py-8 text-center">
                 <p className="font-[family-name:var(--font-display)] font-extrabold text-4xl text-[var(--color-akwa-orange)] mb-2">
                   {num}
                 </p>
-                <p className="text-sm text-[var(--color-text-muted)]">{label}</p>
+                <p className="text-xs text-white/50 leading-snug">{label}</p>
               </div>
             ))}
           </div>
@@ -221,16 +231,13 @@ export default function Program() {
       </section>
 
       {/* FAQ */}
-      <section className="max-w-3xl mx-auto px-6 py-20">
-        <h2 className="font-[family-name:var(--font-display)] font-bold text-3xl text-[var(--color-text)] mb-10 text-center">
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14 md:py-20">
+        <h2 className="font-[family-name:var(--font-display)] font-bold text-2xl md:text-3xl text-[var(--color-text)] mb-10 text-center">
           Common questions
         </h2>
-        <div className="space-y-6">
+        <div className="divide-y divide-[var(--color-border)]">
           {faqs.map(({ q, a }) => (
-            <div
-              key={q}
-              className="p-6 rounded-2xl bg-white border border-[var(--color-border)]"
-            >
+            <div key={q} className="py-6">
               <p className="font-semibold text-[var(--color-text)] mb-2 text-sm">{q}</p>
               <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">{a}</p>
             </div>
@@ -239,7 +246,7 @@ export default function Program() {
       </section>
 
       {/* CTA */}
-      <section className="max-w-6xl mx-auto px-6 pb-24 text-center">
+      <section className="max-w-6xl mx-auto px-6 pb-16 md:pb-24 text-center">
         <Link
           href="/apply"
           className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[var(--color-akwa-orange)] text-white font-semibold hover:bg-[var(--color-akwa-orange-dark)] transition-colors"

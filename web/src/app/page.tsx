@@ -51,61 +51,21 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-[var(--color-akwa-orange)] text-white min-h-[92vh] flex items-center">
-
-        {/* Background graphic — abstract circuit / map of Nigeria dots */}
-        <svg
-          className="absolute inset-0 w-full h-full opacity-[0.07] pointer-events-none"
-          viewBox="0 0 1200 800"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          {/* Grid of dots */}
-          {Array.from({ length: 20 }).map((_, row) =>
-            Array.from({ length: 30 }).map((_, col) => (
-              <circle
-                key={`${row}-${col}`}
-                cx={col * 42 + 20}
-                cy={row * 42 + 20}
-                r={(row + col) % 5 === 0 ? 3 : 1.5}
-                fill="white"
-              />
-            ))
-          )}
-          {/* Connecting lines — circuit feel */}
-          <line x1="20" y1="20" x2="1180" y2="20" stroke="white" strokeWidth="0.5"/>
-          <line x1="20" y1="104" x2="1180" y2="104" stroke="white" strokeWidth="0.5"/>
-          <line x1="20" y1="272" x2="1180" y2="272" stroke="white" strokeWidth="0.5"/>
-          <line x1="20" y1="440" x2="1180" y2="440" stroke="white" strokeWidth="0.5"/>
-          <line x1="20" y1="608" x2="1180" y2="608" stroke="white" strokeWidth="0.5"/>
-          <line x1="62" y1="0" x2="62" y2="800" stroke="white" strokeWidth="0.5"/>
-          <line x1="272" y1="0" x2="272" y2="800" stroke="white" strokeWidth="0.5"/>
-          <line x1="692" y1="0" x2="692" y2="800" stroke="white" strokeWidth="0.5"/>
-          <line x1="1010" y1="0" x2="1010" y2="800" stroke="white" strokeWidth="0.5"/>
-          {/* Highlight nodes */}
-          <circle cx="272" cy="272" r="18" stroke="white" strokeWidth="1.5" fill="none"/>
-          <circle cx="272" cy="272" r="6" fill="white"/>
-          <circle cx="692" cy="440" r="24" stroke="white" strokeWidth="1.5" fill="none"/>
-          <circle cx="692" cy="440" r="8" fill="white"/>
-          <circle cx="1010" cy="104" r="14" stroke="white" strokeWidth="1.5" fill="none"/>
-          <circle cx="1010" cy="104" r="5" fill="white"/>
-          {/* Akwa-Ibom coast arc */}
-          <path d="M 800 500 Q 900 600 1000 520 Q 1050 480 1100 530" stroke="white" strokeWidth="2" fill="none" strokeDasharray="8 4"/>
-        </svg>
+      <section className="relative overflow-hidden bg-[var(--color-akwa-orange)] text-white min-h-[80vh] md:min-h-[92vh] flex items-center">
 
         {/* Radial glow at bottom-right */}
         <div className="absolute -bottom-32 -right-32 w-[600px] h-[600px] rounded-full bg-white/10 blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-6 py-28 grid md:grid-cols-2 gap-16 items-center w-full">
+        <div className="relative z-10 max-w-6xl mx-auto px-6 py-16 md:py-28 grid md:grid-cols-2 gap-10 md:gap-16 items-center w-full">
           {/* Left — copy */}
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 text-white/90 text-xs font-medium mb-8">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-akwa-green)] animate-pulse" />
-              Applications now open — Cohort 2
+            <div className="mb-8">
+              <span className="text-xs font-semibold uppercase tracking-[0.15em] text-white/50">
+                Cohort 2 &nbsp;·&nbsp; 2026
+              </span>
             </div>
 
-            <h1 className="font-[family-name:var(--font-display)] font-extrabold text-4xl sm:text-5xl md:text-6xl leading-tight mb-6">
+            <h1 className="font-[family-name:var(--font-display)] font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight mb-6">
               Akwa-Ibom is rising.
               <br />
               <span className="text-white/75">You&apos;re part of it.</span>
@@ -164,7 +124,7 @@ export default function Home() {
       </section>
 
       {/* Stats bar */}
-      <section className="max-w-6xl mx-auto px-6 -mt-2 mb-20">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-0 mb-12 md:mb-20">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[var(--color-border)] rounded-2xl overflow-hidden shadow-sm">
           {stats.map(({ value, label }) => (
             <div key={label} className="bg-white px-6 py-8 text-center">
@@ -178,7 +138,7 @@ export default function Home() {
       </section>
 
       {/* Pillars */}
-      <section className="max-w-6xl mx-auto px-6 mb-24">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-16 md:mb-24">
         <h2 className="font-[family-name:var(--font-display)] font-bold text-3xl text-[var(--color-text)] mb-12 text-center">
           Why ARISE ICT Hub?
         </h2>
@@ -213,7 +173,7 @@ export default function Home() {
       </section>
 
       {/* Coordinator spotlight */}
-      <section className="relative bg-[#0e5c2e] text-white py-24 px-6 overflow-hidden">
+      <section className="relative bg-[#0e5c2e] text-white py-16 md:py-24 px-6 overflow-hidden">
 
         {/* Immersive background asset — stylized Akwa-Ibom coastal geography with tech network */}
         <svg
@@ -331,7 +291,7 @@ export default function Home() {
         {/* Subtle dark overlay for text legibility */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0e5c2e]/60 via-transparent to-transparent pointer-events-none"/>
 
-        <div className="relative z-10 max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+        <div className="relative z-10 max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12">
           <div className="w-28 h-28 rounded-full bg-white/15 border-2 border-white/25 backdrop-blur-sm flex items-center justify-center shrink-0 text-4xl font-bold font-[family-name:var(--font-display)] shadow-xl">
             SU
           </div>
@@ -355,7 +315,7 @@ export default function Home() {
       </section>
 
       {/* CTA strip */}
-      <section className="max-w-6xl mx-auto px-6 py-24 text-center">
+      <section className="max-w-6xl mx-auto px-6 py-16 md:py-24 text-center">
         <h2 className="font-[family-name:var(--font-display)] font-extrabold text-4xl text-[var(--color-text)] mb-4">
           Ready to build?
         </h2>

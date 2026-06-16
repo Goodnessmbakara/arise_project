@@ -9,7 +9,7 @@ export default function Contact() {
   return (
     <>
       {/* Header */}
-      <section className="bg-[var(--color-akwa-orange-light)] border-b border-[var(--color-border)] py-20 px-6">
+      <section className="bg-[var(--color-akwa-orange-light)] border-b border-[var(--color-border)] py-14 md:py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-akwa-orange)] mb-4">
             Contact

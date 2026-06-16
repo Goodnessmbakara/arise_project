@@ -35,12 +35,12 @@ export default function About() {
   return (
     <>
       {/* Header */}
-      <section className="bg-[var(--color-akwa-orange-light)] border-b border-[var(--color-border)] py-20 px-6">
+      <section className="bg-[var(--color-akwa-orange-light)] border-b border-[var(--color-border)] py-14 md:py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-akwa-orange)] mb-4">
             About
           </p>
-          <h1 className="font-[family-name:var(--font-display)] font-extrabold text-4xl md:text-5xl text-[var(--color-text)] mb-6 max-w-2xl">
+          <h1 className="font-[family-name:var(--font-display)] font-extrabold text-3xl md:text-4xl lg:text-5xl text-[var(--color-text)] mb-6 max-w-2xl">
             Where you&apos;re from doesn&apos;t determine what you can build.
           </h1>
           <p className="text-[var(--color-text-muted)] max-w-xl leading-relaxed">
@@ -51,9 +51,9 @@ export default function About() {
       </section>
 
       {/* Mission */}
-      <section className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-16 items-center">
+      <section className="max-w-6xl mx-auto px-6 py-14 md:py-20 grid md:grid-cols-2 gap-10 md:gap-16 items-start">
         <div>
-          <h2 className="font-[family-name:var(--font-display)] font-bold text-3xl text-[var(--color-text)] mb-6">
+          <h2 className="font-[family-name:var(--font-display)] font-bold text-2xl md:text-3xl text-[var(--color-text)] mb-6">
             Our mission
           </h2>
           <p className="text-[var(--color-text-muted)] leading-relaxed mb-4">
@@ -108,26 +108,26 @@ export default function About() {
       </section>
 
       {/* Coordinator */}
-      <section className="bg-white border-y border-[var(--color-border)] py-20 px-6">
+      <section className="bg-white border-y border-[var(--color-border)] py-14 md:py-20 px-6">
         <div className="max-w-6xl mx-auto">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-text-muted)] mb-10">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-text-muted)] mb-8 md:mb-10">
             Leadership
           </p>
 
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div className="flex items-center gap-6">
-              <div className="w-24 h-24 rounded-2xl bg-[var(--color-akwa-green)] flex items-center justify-center text-white font-extrabold font-[family-name:var(--font-display)] text-2xl shrink-0">
+          <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-start">
+            <div className="flex items-start gap-5 sm:gap-6">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[var(--color-akwa-green)] flex items-center justify-center text-white font-extrabold font-[family-name:var(--font-display)] text-2xl shrink-0">
                 SU
               </div>
               <div>
-                <p className="font-[family-name:var(--font-display)] font-extrabold text-xl text-[var(--color-text)] mb-1">
+                <p className="font-[family-name:var(--font-display)] font-extrabold text-lg sm:text-xl text-[var(--color-text)] mb-1">
                   Amb. Sunday Usikhifo
                 </p>
                 <p className="text-sm text-[var(--color-akwa-orange)] font-medium">
                   Founder & Director of Studies
                 </p>
-                <p className="text-xs text-[var(--color-text-muted)] mt-1">
-                  Personal Assistant to the Governor on Volunteer Services ·<br />
+                <p className="text-xs text-[var(--color-text-muted)] mt-1 leading-relaxed">
+                  Personal Assistant to the Governor on Volunteer Services ·{" "}
                   Coordinator of Non-Indigenes, Akwa-Ibom State
                 </p>
               </div>
@@ -154,12 +154,12 @@ export default function About() {
       </section>
 
       {/* Governor endorsement */}
-      <section className="max-w-6xl mx-auto px-6 py-20">
-        <div className="bg-[var(--color-text)] rounded-3xl p-10 md:p-14 text-white">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
+        <div className="bg-[var(--color-text)] rounded-2xl md:rounded-3xl p-7 sm:p-10 md:p-14 text-white">
           <p className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-6">
             From the Governor
           </p>
-          <blockquote className="font-[family-name:var(--font-display)] font-bold text-2xl md:text-3xl leading-snug text-white mb-8">
+          <blockquote className="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl md:text-3xl leading-snug text-white mb-8">
             &ldquo;One may have great ideas and visions, but when there are no men
             to drive such ideas, they die naturally. Ambassador Usikhifo has
             been working quietly and effortlessly — effectively translating the
@@ -167,7 +167,7 @@ export default function About() {
             and youth empowerment.&rdquo;
           </blockquote>
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-[var(--color-akwa-orange)] flex items-center justify-center font-bold text-white font-[family-name:var(--font-display)]">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[var(--color-akwa-orange)] flex items-center justify-center font-bold text-white font-[family-name:var(--font-display)] shrink-0">
               UE
             </div>
             <div>
@@ -179,9 +179,9 @@ export default function About() {
       </section>
 
       {/* Timeline */}
-      <section className="bg-[var(--color-akwa-green-light)] py-20 px-6">
+      <section className="bg-[var(--color-akwa-green-light)] py-14 md:py-20 px-6">
         <div className="max-w-3xl mx-auto">
-          <h2 className="font-[family-name:var(--font-display)] font-bold text-3xl text-[var(--color-text)] mb-12 text-center">
+          <h2 className="font-[family-name:var(--font-display)] font-bold text-2xl md:text-3xl text-[var(--color-text)] mb-10 md:mb-12 text-center">
             Our story
           </h2>
           <ol className="relative border-l-2 border-[var(--color-akwa-green)] pl-8 space-y-8">
@@ -199,8 +199,8 @@ export default function About() {
       </section>
 
       {/* CTA */}
-      <section className="max-w-6xl mx-auto px-6 py-24 text-center">
-        <h2 className="font-[family-name:var(--font-display)] font-extrabold text-3xl text-[var(--color-text)] mb-4">
+      <section className="max-w-6xl mx-auto px-6 py-16 md:py-24 text-center">
+        <h2 className="font-[family-name:var(--font-display)] font-extrabold text-2xl md:text-3xl text-[var(--color-text)] mb-4">
           Join the next cohort
         </h2>
         <p className="text-[var(--color-text-muted)] mb-8">
