@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Akwa-Ibom brand tokens — sourced from official flag SVG */
+  --color-akwa-orange:        #f68c36;
+  --color-akwa-orange-dark:   #c96f1e;
+  --color-akwa-orange-light:  #fdf0e0;
+  --color-akwa-green:         #219951;
+  --color-akwa-green-dark:    #166638;
+  --color-akwa-green-light:   #e8f5ed;
+  --color-akwa-brown:         #782121;
+  --color-ocean:              #0d6ebd;
+  --color-ocean-light:        #e8f2fb;
+  --color-surface:            #fafafa;
+  --color-text:               #1a1a2e;
+  --color-text-muted:         #5a5a72;
+  --color-border:             #e4e4e7;
+
+  /* Spacing */
+  --spacing-section: 6rem;
+
+  /* Fonts */
+  --font-display: var(--font-jakarta), sans-serif;
+  --font-body:    var(--font-inter), sans-serif;
+  --font-mono:    var(--font-geist-mono), monospace;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
